@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -20,7 +21,6 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Bike, CheckCircle, Package, Loader2 } from 'lucide-react';
 import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from './ui/alert-dialog';
 import { useFirebase } from '@/firebase';
-import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 import { collection, doc, setDoc } from 'firebase/firestore';
 import type { Order, OrderItem } from '@/lib/types';
 import { v4 as uuidv4 } from 'uuid';
@@ -75,7 +75,7 @@ export function OrderForm({ onOrderSuccess }: { onOrderSuccess: () => void }) {
   const [isLoading, setIsLoading] = useState(false);
   const [showConfirmation, setShowConfirmation] = useState(false);
   const [submittedDeliveryMethod, setSubmittedDeliveryMethod] = useState<'pickup' | 'delivery' | null>(null);
-  const { firestore, user } = useFirebase();
+  const { firestore, user, isUserLoading } = useFirebase();
 
   const form = useForm<OrderFormValues>({
     resolver: zodResolver(orderSchema),
@@ -279,8 +279,8 @@ export function OrderForm({ onOrderSuccess }: { onOrderSuccess: () => void }) {
             </div>
           )}
 
-          <Button type="submit" className="w-full" disabled={isLoading || cart.length === 0}>
-            {isLoading ? (
+          <Button type="submit" className="w-full" disabled={isLoading || cart.length === 0 || isUserLoading}>
+            {isLoading || isUserLoading ? (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             ) : null}
             Valider la commande
@@ -308,3 +308,5 @@ export function OrderForm({ onOrderSuccess }: { onOrderSuccess: () => void }) {
     </>
   );
 }
+
+  
