@@ -1,40 +1,46 @@
 {
   "placeholderImages": [
     {
-      "id": "burger-classique",
-      "description": "A classic beef burger in a sesame seed bun.",
-      "imageUrl": "https://images.unsplash.com/photo-1551782450-a2132b4ba21d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YnVyZ2VyfGVufDB8fHx8MTc2Mjg4MTM4OHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "burger"
+      "id": "fataya-simple",
+      "description": "A crispy fried pastry, senegalese fataya.",
+      "imageUrl": "https://images.unsplash.com/photo-1709204859896-f7fb822b77ee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmYXRheWElMjBwYXN0cnl8ZW58MHx8fHwxNzYyODg5MTI4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fataya pastry"
     },
     {
-      "id": "burger-fromage",
-      "description": "A juicy cheeseburger with melted cheddar.",
-      "imageUrl": "https://images.unsplash.com/photo-1558250070-363aa42f9a00?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2hlZXNlJTIwYnVyZ2VyfGVufDB8fHx8MTc2Mjg1Mzk0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cheese burger"
+      "id": "fataya-hotdog",
+      "description": "A crispy fataya served with a hotdog.",
+      "imageUrl": "https://images.unsplash.com/photo-1683882330145-d23cbe4f7ccd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmYXRheWElMjBob3Rkb2d8ZW58MHx8fHwxNzYyODg5MTI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fataya hotdog"
     },
     {
-      "id": "frites-maison",
-      "description": "A portion of crispy, golden homemade french fries.",
-      "imageUrl": "https://images.unsplash.com/photo-1615485290836-4ebcebf44aaf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmcmVuY2glMjBmcmllc3xlbnwwfHx8fDE3NjI4MDA0NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "french fries"
+      "id": "fataya-complet",
+      "description": "A fataya with a hotdog and melted cheese.",
+      "imageUrl": "https://images.unsplash.com/photo-1607127368565-0fc09ac36028?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmYXRheWElMjBjaGVlc2V8ZW58MHx8fHwxNzYyODg5MTI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fataya cheese"
     },
     {
-      "id": "poulet-frit",
-      "description": "Crispy and juicy fried chicken pieces.",
-      "imageUrl": "https://images.unsplash.com/photo-1562967914-608f82629710?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmcmllZCUyMGNoaWNrZW58ZW58MHx8fHwxNzYyODg4OTE0fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "fried chicken"
+      "id": "hamburger",
+      "description": "A juicy hamburger with fresh toppings.",
+      "imageUrl": "https://images.unsplash.com/photo-1571091718767-18b5b1457add?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoYW1idXJnZXJ8ZW58MHx8fHwxNzYyODg3NTUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hamburger"
     },
     {
-      "id": "boisson-gazeuse",
-      "description": "A can of a refreshing fizzy drink.",
-      "imageUrl": "https://images.unsplash.com/photo-1596793453600-adeef0163df2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzb2RhJTIwY2FufGVufDB8fHx8MTc2Mjg2NjQzMXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "soda can"
+      "id": "sandwich-viande",
+      "description": "A baguette sandwich with grilled meat.",
+      "imageUrl": "https://images.unsplash.com/photo-1689774504345-6cf299b0b312?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxtZWF0JTIwc2FuZHdpY2h8ZW58MHx8fHwxNzYyODg5MTI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "meat sandwich"
     },
     {
-      "id": "eau-minerale",
-      "description": "A bottle of natural mineral water.",
-      "imageUrl": "https://images.unsplash.com/photo-1616118132534-381148898bb4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3YXRlciUyMGJvdHRsZXxlbnwwfHx8fDE3NjI3ODYzODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "water bottle"
+      "id": "sandwich-foie",
+      "description": "A baguette sandwich with sauteed liver.",
+      "imageUrl": "https://images.unsplash.com/photo-1591224227048-731eaf217394?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxsaXZlciUyMHNhbmR3aWNofGVufDB8fHx8MTc2Mjg4OTEyN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "liver sandwich"
+    },
+    {
+      "id": "tacos",
+      "description": "A french tacos with meat, fries and cheese sauce.",
+      "imageUrl": "https://images.unsplash.com/photo-1560781290-7dc94c0f8f4f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxGcmVuY2glMjB0YWNvc3xlbnwwfHx8fDE3NjM3NjM5MjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "french tacos"
     }
   ]
 }
