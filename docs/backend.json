@@ -1,0 +1,250 @@
+{
+  "entities": {
+    "Customer": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Customer",
+      "type": "object",
+      "description": "Represents a customer placing an order.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the customer."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "Customer's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Customer's last name."
+        },
+        "email": {
+          "type": "string",
+          "description": "Customer's email address.",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string",
+          "description": "Customer's phone number."
+        },
+        "address": {
+          "type": "string",
+          "description": "Customer's delivery address."
+        }
+      },
+      "required": [
+        "id",
+        "firstName",
+        "lastName",
+        "email",
+        "phone"
+      ]
+    },
+    "MenuItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MenuItem",
+      "type": "object",
+      "description": "Represents an item on the restaurant's menu.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the menu item."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the menu item (in French)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the menu item (in French)."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price of the menu item.",
+          "format": "float"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the image for the menu item.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "price",
+        "imageUrl"
+      ]
+    },
+    "Order": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Order",
+      "type": "object",
+      "description": "Represents a customer order.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the order."
+        },
+        "customerId": {
+          "type": "string",
+          "description": "Reference to Customer. (Relationship: Customer 1:N Order)"
+        },
+        "orderDate": {
+          "type": "string",
+          "description": "Date and time the order was placed.",
+          "format": "date-time"
+        },
+        "pickup": {
+          "type": "boolean",
+          "description": "Indicates whether the order is for pickup (true) or delivery (false)."
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "description": "Delivery address for the order (if delivery is selected)."
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "Total amount of the order.",
+          "format": "float"
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the order (e.g., 'pending', 'processing', 'completed', 'cancelled')."
+        }
+      },
+      "required": [
+        "id",
+        "customerId",
+        "orderDate",
+        "pickup",
+        "totalAmount",
+        "status"
+      ]
+    },
+    "OrderItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "OrderItem",
+      "type": "object",
+      "description": "Represents an item within an order.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the order item."
+        },
+        "orderId": {
+          "type": "string",
+          "description": "Reference to Order. (Relationship: Order 1:N OrderItem)"
+        },
+        "menuItemId": {
+          "type": "string",
+          "description": "Reference to MenuItem. (Relationship: MenuItem 1:N OrderItem)"
+        },
+        "quantity": {
+          "type": "number",
+          "description": "Quantity of the menu item in the order."
+        },
+        "unitPrice": {
+          "type": "number",
+          "description": "The price of one unit of the ordered item.",
+          "format": "float"
+        }
+      },
+      "required": [
+        "id",
+        "orderId",
+        "menuItemId",
+        "quantity",
+        "unitPrice"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/customers/{customerId}",
+        "definition": {
+          "entityName": "Customer",
+          "schema": {
+            "$ref": "#/backend/entities/Customer"
+          },
+          "description": "Stores customer information. Used for authentication and order tracking.",
+          "params": [
+            {
+              "name": "customerId",
+              "description": "The unique identifier for the customer."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/menu_items/{menuItemId}",
+        "definition": {
+          "entityName": "MenuItem",
+          "schema": {
+            "$ref": "#/backend/entities/MenuItem"
+          },
+          "description": "Stores the restaurant's menu items.",
+          "params": [
+            {
+              "name": "menuItemId",
+              "description": "The unique identifier for the menu item."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/customers/{customerId}/orders/{orderId}",
+        "definition": {
+          "entityName": "Order",
+          "schema": {
+            "$ref": "#/backend/entities/Order"
+          },
+          "description": "Stores customer orders. Includes denormalized 'customerId' for authorization independence.",
+          "params": [
+            {
+              "name": "customerId",
+              "description": "The unique identifier for the customer who placed the order."
+            },
+            {
+              "name": "orderId",
+              "description": "The unique identifier for the order."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/customers/{customerId}/orders/{orderId}/order_items/{orderItemId}",
+        "definition": {
+          "entityName": "OrderItem",
+          "schema": {
+            "$ref": "#/backend/entities/OrderItem"
+          },
+          "description": "Stores the individual items within an order.",
+          "params": [
+            {
+              "name": "customerId",
+              "description": "The unique identifier for the customer who placed the order."
+            },
+            {
+              "name": "orderId",
+              "description": "The unique identifier for the order."
+            },
+            {
+              "name": "orderItemId",
+              "description": "The unique identifier for the order item."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to support Touty Délice, a meal ordering website. It prioritizes security, scalability, and ease of debugging, adhering to the principles of Authorization Independence and Structural Segregation.  Customers and MenuItems are stored as top-level collections. Orders are stored as a subcollection of Customers, ensuring a clear ownership structure. OrderItems are then stored as a subcollection of Orders.  \n\nAuthorization Independence is achieved by storing CustomerId on the Order document, eliminating the need for `get()` calls to the Customer document during authorization. This is key for atomic operations.  Structural Segregation is maintained by ensuring each collection houses documents with the same access requirements.\n\nQAPs (Rules are not Filters) are supported by segregating the data. List operations on `/customers/{customerId}/orders` are secure because they are scoped to a specific customer.  Ownership is explicitly defined and enforced by the path structure. Invariants, such as ownership and timestamps, can be easily enforced using security rules based on the explicit data structure."
+  }
+}

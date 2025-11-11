@@ -1,0 +1,103 @@
+/**
+ * @fileoverview Firestore Security Rules for Touty Délice.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model for customer data and their associated orders and order items.
+ * Menu items are publicly readable but not writable through the API.
+ *
+ * Data Structure:
+ * - /customers/{customerId}: Stores customer profiles, accessible only by the customer themselves.
+ * - /menu_items/{menuItemId}: Stores menu items, publicly readable.
+ * - /customers/{customerId}/orders/{orderId}: Stores orders, accessible only by the customer who placed the order.
+ * - /customers/{customerId}/orders/{orderId}/order_items/{orderItemId}: Stores order items, accessible only by the customer who owns the parent order.
+ *
+ * Key Security Decisions:
+ * - Customers can only access their own profile and their own orders.
+ * - Menu items are publicly readable but cannot be created, updated or deleted via the API.
+ * - Denormalization: Orders store the `customerId` to avoid needing to perform additional reads for authorization.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Controls access to customer profiles. Customers can only read and write their own profiles.
+     * @path /customers/{customerId}
+     * @allow (create) - A user with UID 'user_abc' can create their profile at /customers/user_abc if request.auth.uid == 'user_abc'.
+     * @allow (get, update, delete) - A user with UID 'user_abc' can access their profile at /customers/user_abc if request.auth.uid == 'user_abc'.
+     * @deny (get, update, delete) - A user with UID 'user_xyz' cannot access the profile at /customers/user_abc.
+     * @principle Enforces document ownership for writes and restricts access to a user's own data tree.
+     */
+    match /customers/{customerId} {
+      function isOwner(userId) {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      allow get: if isOwner(customerId);
+      allow list: if false;
+      allow create: if isOwner(customerId) && request.resource.data.id == customerId;
+      allow update: if isOwner(customerId) && resource.data.id == customerId;
+      allow delete: if isOwner(customerId) && resource.data.id == customerId;
+    }
+
+    /**
+     * @description Controls access to menu items. Menu items are publicly readable but not writable.
+     * @path /menu_items/{menuItemId}
+     * @allow (get, list) - Any user can read menu items.
+     * @deny (create, update, delete) - No user can create, update, or delete menu items via the API.
+     * @principle Allows public read access while restricting write access to prevent unauthorized modifications.
+     */
+    match /menu_items/{menuItemId} {
+      allow get, list: if true;
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Controls access to customer orders. Customers can only read and write their own orders.
+     * @path /customers/{customerId}/orders/{orderId}
+     * @allow (create) - A user with UID 'user_abc' can create an order at /customers/user_abc/orders/order_123 if request.auth.uid == 'user_abc' and request.resource.data.customerId == 'user_abc'.
+     * @allow (get, update, delete) - A user with UID 'user_abc' can access their order at /customers/user_abc/orders/order_123 if request.auth.uid == 'user_abc'.
+     * @deny (get, update, delete) - A user with UID 'user_xyz' cannot access the order at /customers/user_abc/orders/order_123.
+     * @principle Enforces document ownership for writes and restricts access to a user's own data tree.
+     */
+    match /customers/{customerId}/orders/{orderId} {
+      function isOwner(customerId) {
+        return request.auth != null && request.auth.uid == customerId;
+      }
+
+      function isExistingOwner(customerId) {
+        return isOwner(customerId) && resource != null;
+      }
+
+      allow get: if isOwner(customerId);
+      allow list: if isOwner(customerId);
+      allow create: if isOwner(customerId) && request.resource.data.customerId == customerId;
+      allow update: if isExistingOwner(customerId) && request.resource.data.customerId == customerId;
+      allow delete: if isExistingOwner(customerId) && resource.data.customerId == customerId;
+    }
+
+    /**
+     * @description Controls access to order items. Customers can only read and write their own order items.
+     * @path /customers/{customerId}/orders/{orderId}/order_items/{orderItemId}
+     * @allow (create) - A user with UID 'user_abc' can create an order item at /customers/user_abc/orders/order_123/order_items/item_456 if request.auth.uid == 'user_abc'.
+     * @allow (get, update, delete) - A user with UID 'user_abc' can access their order item at /customers/user_abc/orders/order_123/order_items/item_456 if request.auth.uid == 'user_abc'.
+     * @deny (get, update, delete) - A user with UID 'user_xyz' cannot access the order item at /customers/user_abc/orders/order_123/order_items/item_456.
+     * @principle Enforces document ownership and restricts access to a user's own data.
+     */
+    match /customers/{customerId}/orders/{orderId}/order_items/{orderItemId} {
+      function isOwner(customerId) {
+        return request.auth != null && request.auth.uid == customerId;
+      }
+
+      function isExistingOwner(customerId) {
+        return isOwner(customerId) && resource != null;
+      }
+
+      allow get: if isOwner(customerId);
+      allow list: if false;
+      allow create: if isOwner(customerId);
+      allow update: if isExistingOwner(customerId);
+      allow delete: if isExistingOwner(customerId);
+    }
+  }
+}
