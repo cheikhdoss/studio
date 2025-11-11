@@ -1,3 +1,4 @@
+
 export type MenuItemData = {
   id: string;
   name: string;
@@ -41,4 +42,8 @@ export type OrderItem = {
     menuItemId: string;
     quantity: number;
     unitPrice: number;
+};
+
+export type OrderWithItems = Order & {
+  items: OrderItem[];
 };
