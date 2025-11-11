@@ -69,6 +69,7 @@ export function OrderForm({ onOrderSuccess }: { onOrderSuccess: () => void }) {
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const [showConfirmation, setShowConfirmation] = useState(false);
+  const [submittedDeliveryMethod, setSubmittedDeliveryMethod] = useState<'pickup' | 'delivery' | null>(null);
 
   const form = useForm<OrderFormValues>({
     resolver: zodResolver(orderSchema),
@@ -91,6 +92,7 @@ export function OrderForm({ onOrderSuccess }: { onOrderSuccess: () => void }) {
 
   function onSubmit(data: OrderFormValues) {
     setIsLoading(true);
+    setSubmittedDeliveryMethod(data.deliveryMethod);
     // Simulate API call
     setTimeout(() => {
       console.log('Order submitted:', data);
@@ -229,7 +231,8 @@ export function OrderForm({ onOrderSuccess }: { onOrderSuccess: () => void }) {
             </div>
             <AlertDialogTitle className="text-center">Commande confirmée !</AlertDialogTitle>
             <AlertDialogDescription className="text-center">
-              Merci pour votre commande. Nous commençons à la préparer. Vous recevrez une notification pour le suivi.
+              Merci pour votre commande. Nous commençons à la préparer.
+              {submittedDeliveryMethod === 'delivery' && " Notre livreur vous appellera pour la livraison."}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
