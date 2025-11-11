@@ -2,6 +2,7 @@ import { CartProvider } from '@/context/cart-context';
 import { SiteHeader } from '@/components/site-header';
 import { MenuGrid } from '@/components/menu-grid';
 import Image from 'next/image';
+import { ShuffleCards } from '@/components/shuffle-cards';
 
 export default function Home() {
   return (
@@ -34,6 +35,10 @@ export default function Home() {
               Notre Menu
             </h2>
             <MenuGrid />
+          </section>
+
+          <section>
+            <ShuffleCards />
           </section>
         </main>
         <footer className="w-full border-t py-6">
