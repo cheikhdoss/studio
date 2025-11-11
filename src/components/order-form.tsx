@@ -81,6 +81,10 @@ export function OrderForm({ onOrderSuccess }: { onOrderSuccess: () => void }) {
     resolver: zodResolver(orderSchema),
     defaultValues: {
       deliveryMethod: 'pickup',
+      lastName: '',
+      firstName: '',
+      address: '',
+      phone: '',
     },
   });
 
