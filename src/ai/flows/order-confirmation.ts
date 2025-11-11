@@ -6,7 +6,7 @@
  * - OrderConfirmationInput - The input type for the sendOrderConfirmation function.
  * - OrderConfirmationOutput - The return type for the sendOrderConfirmation function.
  */
-
+import 'dotenv/config';
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 import { Order, OrderItem } from '@/lib/types';
