@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { Poppins } from 'next/font/google';
+import { Cursor } from '@/components/ui/cursor';
 
 export const metadata: Metadata = {
   title: 'Touty Délice',
@@ -22,6 +23,7 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body className={`${poppins.variable} font-body antialiased`}>
+        <Cursor />
         {children}
         <Toaster />
       </body>
