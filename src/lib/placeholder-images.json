@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "burger-classique",
+      "description": "A classic beef burger in a sesame seed bun.",
+      "imageUrl": "https://images.unsplash.com/photo-1551782450-a2132b4ba21d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YnVyZ2VyfGVufDB8fHx8MTc2Mjg4MTM4OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "burger"
+    },
+    {
+      "id": "burger-fromage",
+      "description": "A juicy cheeseburger with melted cheddar.",
+      "imageUrl": "https://images.unsplash.com/photo-1558250070-363aa42f9a00?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2hlZXNlJTIwYnVyZ2VyfGVufDB8fHx8MTc2Mjg1Mzk0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cheese burger"
+    },
+    {
+      "id": "frites-maison",
+      "description": "A portion of crispy, golden homemade french fries.",
+      "imageUrl": "https://images.unsplash.com/photo-1615485290836-4ebcebf44aaf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmcmVuY2glMjBmcmllc3xlbnwwfHx8fDE3NjI4MDA0NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "french fries"
+    },
+    {
+      "id": "poulet-frit",
+      "description": "Crispy and juicy fried chicken pieces.",
+      "imageUrl": "https://images.unsplash.com/photo-1562967914-608f82629710?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmcmllZCUyMGNoaWNrZW58ZW58MHx8fHwxNzYyODg4OTE0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fried chicken"
+    },
+    {
+      "id": "boisson-gazeuse",
+      "description": "A can of a refreshing fizzy drink.",
+      "imageUrl": "https://images.unsplash.com/photo-1596793453600-adeef0163df2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzb2RhJTIwY2FufGVufDB8fHx8MTc2Mjg2NjQzMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "soda can"
+    },
+    {
+      "id": "eau-minerale",
+      "description": "A bottle of natural mineral water.",
+      "imageUrl": "https://images.unsplash.com/photo-1616118132534-381148898bb4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx3YXRlciUyMGJvdHRsZXxlbnwwfHx8fDE3NjI3ODYzODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "water bottle"
+    }
+  ]
 }
