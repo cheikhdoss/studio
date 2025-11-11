@@ -21,9 +21,10 @@ import { Bike, CheckCircle, Package, Loader2 } from 'lucide-react';
 import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from './ui/alert-dialog';
 import { useFirebase } from '@/firebase';
 import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
-import { collection } from 'firebase/firestore';
+import { collection, doc, setDoc } from 'firebase/firestore';
 import type { Order, OrderItem } from '@/lib/types';
 import { v4 as uuidv4 } from 'uuid';
+import { sendOrderConfirmation } from '@/ai/flows/order-confirmation';
 
 const orderSchema = z.object({
   deliveryMethod: z.enum(['pickup', 'delivery'], {
@@ -136,13 +137,16 @@ export function OrderForm({ onOrderSuccess }: { onOrderSuccess: () => void }) {
     }));
 
     try {
-        const ordersCollectionRef = collection(firestore, `customers/${customerId}/orders`);
-        await addDocumentNonBlocking(ordersCollectionRef, newOrder);
+        const orderRef = doc(firestore, `customers/${customerId}/orders/${orderId}`);
+        await setDoc(orderRef, newOrder);
 
         const orderItemsCollectionRef = collection(firestore, `customers/${customerId}/orders/${orderId}/order_items`);
         for (const item of orderItems) {
-            await addDocumentNonBlocking(orderItemsCollectionRef, item);
+            const itemRef = doc(orderItemsCollectionRef, item.id);
+            await setDoc(itemRef, item);
         }
+        
+        await sendOrderConfirmation({ order: newOrder, items: orderItems });
         
         setIsLoading(false);
         setShowConfirmation(true);
@@ -271,7 +275,7 @@ export function OrderForm({ onOrderSuccess }: { onOrderSuccess: () => void }) {
             </div>
           )}
 
-          <Button type="submit" className="w-full" disabled={isLoading}>
+          <Button type="submit" className="w-full" disabled={isLoading || cart.length === 0}>
             {isLoading ? (
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
             ) : null}

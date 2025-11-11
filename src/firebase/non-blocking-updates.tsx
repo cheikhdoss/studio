@@ -48,6 +48,7 @@ export function addDocumentNonBlocking(colRef: CollectionReference, data: any) {
         })
       )
     });
+  // Return the promise so we can still chain if needed, but the primary use case is fire-and-forget
   return promise;
 }
 

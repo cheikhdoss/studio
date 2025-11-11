@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "Customer": {
@@ -112,6 +113,24 @@
         "status": {
           "type": "string",
           "description": "The status of the order (e.g., 'pending', 'processing', 'completed', 'cancelled')."
+        },
+        "customerInfo": {
+            "type": "object",
+            "description": "Customer information for delivery orders.",
+            "properties": {
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "phone": {
+                    "type": "string"
+                },
+                "address": {
+                    "type": "string"
+                }
+            }
         }
       },
       "required": [
