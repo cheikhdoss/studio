@@ -8,18 +8,6 @@ export const menuItems: MenuItemData[] = [
     price: 600,
   },
   {
-    id: "fataya-hotdog",
-    name: "Fataya + Hot-dog",
-    description: "Un fataya classique accompagné d'un hot-dog savoureux.",
-    price: 800,
-  },
-  {
-    id: "fataya-complet",
-    name: "Fataya Complet",
-    description: "Le fataya garni d'un hot-dog et de fromage Gruyère fondant.",
-    price: 1000,
-  },
-  {
     id: "hamburger",
     name: "Hamburger",
     description: "Un steak juteux, de la salade fraîche et des tomates dans un pain moelleux.",
