@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { Poppins } from 'next/font/google';
+import { CartProvider } from '@/context/cart-context';
+import { SiteHeader } from '@/components/site-header';
 
 export const metadata: Metadata = {
   title: 'Touty Délice',
@@ -22,8 +24,18 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body className={`${poppins.variable} font-body antialiased`}>
-        {children}
-        <Toaster />
+        <CartProvider>
+          <div className="relative flex min-h-screen w-full flex-col bg-background">
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+            <footer className="w-full border-t py-6 mt-16">
+              <div className="container text-center text-sm text-muted-foreground">
+                <p>&copy; {new Date().getFullYear()} Touty Délice. Fast Food à Bambey, Sénégal.</p>
+              </div>
+            </footer>
+          </div>
+          <Toaster />
+        </CartProvider>
       </body>
     </html>
   );
