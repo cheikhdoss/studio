@@ -13,19 +13,6 @@ export default function Home() {
       <div className="relative flex min-h-screen w-full flex-col bg-background">
         <SiteHeader />
         <main className="flex-1">
-           <div style={{ height: '600px', position: 'relative' }}>
-             <FluidGlass 
-                mode="lens" 
-                lensProps={{
-                  scale: 0.25,
-                  ior: 1.15,
-                  thickness: 5,
-                  chromaticAberration: 0.1,
-                  anisotropy: 0.01  
-                }}
-              />
-           </div>
-           
            <ScrollExpandMedia
               mediaSrc="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1920&auto=format&fit=crop"
               bgImageSrc="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1920&auto=format&fit=crop"
