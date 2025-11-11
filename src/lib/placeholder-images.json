@@ -7,6 +7,18 @@
       "imageHint": "fataya pastry"
     },
     {
+      "id": "fataya-hot-dog",
+      "description": "Senegalese fataya pastry served with a hot dog.",
+      "imageUrl": "https://images.unsplash.com/photo-1683882330145-d23cbe4f7ccd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmYXRheWElMjBob3Rkb2d8ZW58MHx8fHwxNzYyODg5MTI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fataya hotdog"
+    },
+    {
+      "id": "fataya-complet",
+      "description": "Senegalese fataya with a hot dog and melted gruyere cheese.",
+      "imageUrl": "https://images.unsplash.com/photo-1689524469768-8fd02667e920?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZmF0YXlhJTIwY2hlZXNlfGVufDB8fHx8MTc2Mjg4OTEyN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fataya cheese"
+    },
+    {
       "id": "hamburger",
       "description": "A juicy hamburger with fresh toppings.",
       "imageUrl": "https://images.unsplash.com/photo-1571091718767-18b5b1457add?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoYW1idXJnZXJ8ZW58MHx8fHwxNzYyODg3NTUxfDA&ixlib=rb-4.1.0&q=80&w=1080",
