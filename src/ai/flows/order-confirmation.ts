@@ -8,7 +8,7 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit/zod';
+import { z } from 'zod';
 import { Order, OrderItem } from '@/lib/types'; // Assuming types are defined here
 
 const OrderSchema = z.object({
@@ -35,13 +35,13 @@ const OrderItemSchema = z.object({
     unitPrice: z.number(),
 });
 
-export const OrderConfirmationInputSchema = z.object({
+const OrderConfirmationInputSchema = z.object({
   order: OrderSchema,
   items: z.array(OrderItemSchema),
 });
 export type OrderConfirmationInput = z.infer<typeof OrderConfirmationInputSchema>;
 
-export const OrderConfirmationOutputSchema = z.object({
+const OrderConfirmationOutputSchema = z.object({
   success: z.boolean(),
   message: z.string(),
 });
