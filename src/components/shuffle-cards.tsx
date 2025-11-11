@@ -31,7 +31,7 @@ function ShuffleCards() {
   };
 
   return (
-    <div className="grid place-content-center overflow-hidden bg-background px-8 py-24 text-foreground min-h-screen h-full w-full">
+    <div className="grid place-content-center overflow-hidden bg-background px-8 py-24 text-foreground min-h-[60vh] h-full w-full">
        <h2 className="mb-12 text-center text-4xl font-bold font-headline text-foreground md:text-5xl">
         Ce que nos clients disent
       </h2>

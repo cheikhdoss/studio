@@ -20,7 +20,7 @@ export function SiteHeader() {
   return (
     <header className={cn(
       "sticky top-0 z-50 w-full transition-all duration-300",
-      isScrolled ? "border-b border-border/40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60" : "bg-transparent text-white"
+      isScrolled ? "border-b border-border/40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60" : "bg-transparent"
     )}>
       <div className="container flex h-20 items-center">
         <div className="mr-4 flex">
@@ -28,7 +28,7 @@ export function SiteHeader() {
             <UtensilsCrossed className="h-8 w-8" />
             <span className={cn(
               "font-bold font-headline text-2xl",
-              isScrolled ? "text-foreground" : "text-white"
+              isScrolled ? "text-foreground" : "text-foreground"
             )}>Touty Délice</span>
           </Link>
         </div>
