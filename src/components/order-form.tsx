@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { z } from 'zod';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-
 import { useCart } from '@/context/cart-context';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
@@ -20,21 +19,26 @@ import {
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Bike, CheckCircle, Package, Loader2 } from 'lucide-react';
 import { AlertDialog, AlertDialogAction, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from './ui/alert-dialog';
+import { useFirebase } from '@/firebase';
+import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { collection } from 'firebase/firestore';
+import type { Order, OrderItem } from '@/lib/types';
+import { v4 as uuidv4 } from 'uuid';
 
 const orderSchema = z.object({
   deliveryMethod: z.enum(['pickup', 'delivery'], {
     required_error: 'Veuillez choisir une méthode.',
   }),
-  name: z.string().optional(),
+  lastName: z.string().optional(),
   firstName: z.string().optional(),
   address: z.string().optional(),
   phone: z.string().optional(),
 }).superRefine((data, ctx) => {
     if (data.deliveryMethod === 'delivery') {
-        if (!data.name || data.name.length < 2) {
+        if (!data.lastName || data.lastName.length < 2) {
             ctx.addIssue({
                 code: z.ZodIssueCode.custom,
-                path: ['name'],
+                path: ['lastName'],
                 message: 'Le nom est requis.',
             });
         }
@@ -65,11 +69,12 @@ const orderSchema = z.object({
 type OrderFormValues = z.infer<typeof orderSchema>;
 
 export function OrderForm({ onOrderSuccess }: { onOrderSuccess: () => void }) {
-  const { clearCart } = useCart();
+  const { cart, cartTotal, clearCart } = useCart();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const [showConfirmation, setShowConfirmation] = useState(false);
   const [submittedDeliveryMethod, setSubmittedDeliveryMethod] = useState<'pickup' | 'delivery' | null>(null);
+  const { firestore, user } = useFirebase();
 
   const form = useForm<OrderFormValues>({
     resolver: zodResolver(orderSchema),
@@ -90,15 +95,67 @@ export function OrderForm({ onOrderSuccess }: { onOrderSuccess: () => void }) {
       }
   }
 
-  function onSubmit(data: OrderFormValues) {
+  async function onSubmit(data: OrderFormValues) {
+    if (!firestore || !user) {
+        toast({
+            variant: "destructive",
+            title: "Erreur",
+            description: "Impossible de se connecter à la base de données. Veuillez réessayer.",
+        });
+        return;
+    }
+
     setIsLoading(true);
     setSubmittedDeliveryMethod(data.deliveryMethod);
-    // Simulate API call
-    setTimeout(() => {
-      console.log('Order submitted:', data);
-      setIsLoading(false);
-      setShowConfirmation(true);
-    }, 1500);
+
+    const orderId = uuidv4();
+    const customerId = user.uid;
+
+    const newOrder: Order = {
+        id: orderId,
+        customerId: customerId,
+        orderDate: new Date().toISOString(),
+        pickup: data.deliveryMethod === 'pickup',
+        deliveryAddress: data.deliveryMethod === 'delivery' ? data.address : undefined,
+        totalAmount: cartTotal,
+        status: 'pending',
+        customerInfo: data.deliveryMethod === 'delivery' ? {
+            firstName: data.firstName,
+            lastName: data.lastName,
+            phone: data.phone,
+            address: data.address,
+        } : undefined,
+    };
+    
+    const orderItems: OrderItem[] = cart.map(item => ({
+        id: uuidv4(),
+        orderId: orderId,
+        menuItemId: item.id,
+        quantity: item.quantity,
+        unitPrice: item.price,
+    }));
+
+    try {
+        const ordersCollectionRef = collection(firestore, `customers/${customerId}/orders`);
+        await addDocumentNonBlocking(ordersCollectionRef, newOrder);
+
+        const orderItemsCollectionRef = collection(firestore, `customers/${customerId}/orders/${orderId}/order_items`);
+        for (const item of orderItems) {
+            await addDocumentNonBlocking(orderItemsCollectionRef, item);
+        }
+        
+        setIsLoading(false);
+        setShowConfirmation(true);
+
+    } catch (error) {
+        console.error("Error submitting order: ", error);
+        setIsLoading(false);
+        toast({
+            variant: "destructive",
+            title: "Erreur de commande",
+            description: "Nous n'avons pas pu enregistrer votre commande. Veuillez réessayer.",
+        });
+    }
   }
   
   const handleDialogClose = () => {
@@ -173,7 +230,7 @@ export function OrderForm({ onOrderSuccess }: { onOrderSuccess: () => void }) {
                     />
                     <FormField
                         control={form.control}
-                        name="name"
+                        name="lastName"
                         render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Nom</FormLabel>
