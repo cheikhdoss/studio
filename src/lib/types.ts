@@ -3,6 +3,7 @@ export type MenuItemData = {
   name: string;
   description: string;
   price: number;
+  isVariant?: boolean;
 };
 
 export type CartItem = {

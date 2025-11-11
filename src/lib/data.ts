@@ -12,12 +12,14 @@ export const menuItems: MenuItemData[] = [
     name: 'Fataya + Hot-dog',
     description: "Un fataya classique accompagné d'un hot-dog savoureux.",
     price: 800,
+    isVariant: true,
   },
   {
     id: 'fataya-complet',
     name: 'Fataya Complet',
     description: "Le fataya garni d'un hot-dog et de fromage Gruyère fondant.",
     price: 1000,
+    isVariant: true,
   },
   {
     id: "hamburger",
