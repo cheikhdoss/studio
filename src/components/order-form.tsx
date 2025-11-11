@@ -8,8 +8,10 @@ import { add, format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 
 import { useCart } from '@/context/cart-context';
+import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
+import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import {
   Select,
@@ -39,6 +41,41 @@ const orderSchema = z.object({
     required_error: 'Veuillez choisir une date.',
   }),
   pickupTime: z.string({ required_error: "Veuillez choisir une heure." }).min(1, "Veuillez choisir une heure."),
+  name: z.string().optional(),
+  firstName: z.string().optional(),
+  address: z.string().optional(),
+  phone: z.string().optional(),
+}).superRefine((data, ctx) => {
+    if (data.deliveryMethod === 'delivery') {
+        if (!data.name || data.name.length < 2) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                path: ['name'],
+                message: 'Le nom est requis.',
+            });
+        }
+        if (!data.firstName || data.firstName.length < 2) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                path: ['firstName'],
+                message: 'Le prénom est requis.',
+            });
+        }
+        if (!data.address || data.address.length < 5) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                path: ['address'],
+                message: "L'adresse est requise.",
+            });
+        }
+        if (!data.phone || !/^[0-9]{9,}$/.test(data.phone)) {
+            ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                path: ['phone'],
+                message: 'Un numéro de téléphone valide est requis.',
+            });
+        }
+    }
 });
 
 type OrderFormValues = z.infer<typeof orderSchema>;
@@ -50,6 +87,7 @@ const timeSlots = [
 
 export function OrderForm({ onOrderSuccess }: { onOrderSuccess: () => void }) {
   const { clearCart } = useCart();
+  const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
   const [showConfirmation, setShowConfirmation] = useState(false);
 
@@ -59,6 +97,18 @@ export function OrderForm({ onOrderSuccess }: { onOrderSuccess: () => void }) {
       deliveryMethod: 'pickup',
     },
   });
+
+  const deliveryMethod = form.watch('deliveryMethod');
+
+  const handleDeliveryMethodChange = (value: 'pickup' | 'delivery') => {
+      form.setValue('deliveryMethod', value);
+      if (value === 'pickup') {
+          toast({
+              title: "Prêt pour le retrait",
+              description: "N'oubliez pas de préparer le montant exact de votre commande avant de venir. Merci !",
+          });
+      }
+  }
 
   function onSubmit(data: OrderFormValues) {
     setIsLoading(true);
@@ -89,7 +139,7 @@ export function OrderForm({ onOrderSuccess }: { onOrderSuccess: () => void }) {
                 <FormLabel>Option de commande</FormLabel>
                 <FormControl>
                   <RadioGroup
-                    onValueChange={field.onChange}
+                    onValueChange={(value) => handleDeliveryMethodChange(value as 'pickup' | 'delivery')}
                     defaultValue={field.value}
                     className="grid grid-cols-2 gap-4"
                   >
@@ -123,6 +173,65 @@ export function OrderForm({ onOrderSuccess }: { onOrderSuccess: () => void }) {
               </FormItem>
             )}
           />
+
+          {deliveryMethod === 'delivery' && (
+            <div className="space-y-4">
+                 <div className="grid grid-cols-2 gap-4">
+                    <FormField
+                        control={form.control}
+                        name="firstName"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>Prénom</FormLabel>
+                                <FormControl>
+                                    <Input placeholder="Votre prénom" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                    <FormField
+                        control={form.control}
+                        name="name"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>Nom</FormLabel>
+                                <FormControl>
+                                    <Input placeholder="Votre nom" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                </div>
+                <FormField
+                    control={form.control}
+                    name="phone"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Numéro de téléphone</FormLabel>
+                            <FormControl>
+                                <Input type="tel" placeholder="Votre numéro de téléphone" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+                <FormField
+                    control={form.control}
+                    name="address"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Adresse de livraison</FormLabel>
+                            <FormControl>
+                                <Input placeholder="Votre adresse complète" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+            </div>
+          )}
 
           <div className="grid grid-cols-2 gap-4">
             <FormField
@@ -222,3 +331,5 @@ export function OrderForm({ onOrderSuccess }: { onOrderSuccess: () => void }) {
     </>
   );
 }
+
+    
