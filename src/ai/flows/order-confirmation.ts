@@ -12,9 +12,6 @@ import { z } from 'zod';
 import { Order, OrderItem } from '@/lib/types';
 import { Resend } from 'resend';
 
-// Initialize Resend with the API key from environment variables
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 const OrderSchema = z.object({
   id: z.string(),
   customerId: z.string(),
@@ -41,13 +38,13 @@ const OrderItemSchema = z.object({
   unitPrice: z.number(),
 });
 
-export const OrderConfirmationInputSchema = z.object({
+const OrderConfirmationInputSchema = z.object({
   order: OrderSchema,
   items: z.array(OrderItemSchema),
 });
 export type OrderConfirmationInput = z.infer<typeof OrderConfirmationInputSchema>;
 
-export const OrderConfirmationOutputSchema = z.object({
+const OrderConfirmationOutputSchema = z.object({
   success: z.boolean(),
   message: z.string(),
 });
@@ -66,25 +63,27 @@ const orderConfirmationFlow = ai.defineFlow(
     outputSchema: OrderConfirmationOutputSchema,
   },
   async (input) => {
-    const restaurantEmail = process.env.RESTAURANT_EMAIL_ADDRESS;
-    const { order, items } = input;
-
+    // Moved Resend initialization inside the flow
     if (!process.env.RESEND_API_KEY) {
       console.warn(
         'RESEND_API_KEY is not set. Skipping email sending and logging to console instead.'
       );
-      console.log('Order Details:', JSON.stringify(order, null, 2));
-      console.log('Order Items:', JSON.stringify(items, null, 2));
+      console.log('Order Details:', JSON.stringify(input.order, null, 2));
+      console.log('Order Items:', JSON.stringify(input.items, null, 2));
       return {
         success: true,
         message: 'Email sending simulated. API key not found.',
       };
     }
 
+    const restaurantEmail = process.env.RESTAURANT_EMAIL_ADDRESS;
     if (!restaurantEmail) {
         console.error('RESTAURANT_EMAIL_ADDRESS is not set in .env file.');
         return { success: false, message: 'Restaurant email address is not configured.' };
     }
+
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const { order, items } = input;
 
     // Constructing the email body
     const itemsHtml = items.map(item => `<li>${item.quantity}x ${item.menuItemId} - ${(item.unitPrice * item.quantity).toLocaleString('fr-FR')} FCFA</li>`).join('');
