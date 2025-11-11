@@ -26,7 +26,7 @@ function ShuffleCards() {
 
   const handleShuffle = () => {
     const newPositions = [...positions];
-    newPositions.unshift(newPositions.pop());
+    newPositions.unshift(newPositions.pop()!);
     setPositions(newPositions);
   };
 
