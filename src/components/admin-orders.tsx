@@ -1,8 +1,7 @@
-
 'use server';
 
 import { collectionGroup, getDocs, orderBy, query } from 'firebase/firestore';
-import { getSdks } from '@/firebase';
+import { getSdks, initializeFirebase } from '@/firebase';
 import type { Order, OrderWithItems, OrderItem } from '@/lib/types';
 import {
   Table,
@@ -23,7 +22,8 @@ import { unstable_noStore as noStore } from 'next/cache';
 
 async function getOrders(): Promise<OrderWithItems[]> {
     noStore();
-    const { firestore } = getSdks();
+    // Correctly initialize Firebase on the server-side for this server component.
+    const { firestore } = initializeFirebase();
     const ordersQuery = query(collectionGroup(firestore, 'orders'), orderBy('orderDate', 'desc'));
     const querySnapshot = await getDocs(ordersQuery);
 
@@ -31,8 +31,9 @@ async function getOrders(): Promise<OrderWithItems[]> {
 
     for (const orderDoc of querySnapshot.docs) {
         const orderData = orderDoc.data() as Order;
-        const itemsQuery = collectionGroup(firestore, 'order_items');
-        const itemsSnapshot = await getDocs(query(itemsQuery, (ref) => ref.where('orderId', '==', orderDoc.id)));
+        const itemsCollectionRef = collectionGroup(firestore, 'order_items');
+        const itemsQuery = query(itemsCollectionRef, (ref) => ref.where('orderId', '==', orderDoc.id));
+        const itemsSnapshot = await getDocs(itemsQuery);
         
         const items = itemsSnapshot.docs.map(doc => doc.data() as OrderItem);
         
