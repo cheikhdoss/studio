@@ -1,7 +1,7 @@
 'use server';
 
-import { collectionGroup, getDocs, orderBy, query } from 'firebase/firestore';
-import { getSdks, initializeFirebase } from '@/firebase';
+import { collectionGroup, getDocs, orderBy, query, collection } from 'firebase/firestore';
+import { initializeFirebase } from '@/firebase';
 import type { Order, OrderWithItems, OrderItem } from '@/lib/types';
 import {
   Table,
@@ -19,10 +19,10 @@ import {
     AccordionTrigger,
 } from "@/components/ui/accordion";
 import { unstable_noStore as noStore } from 'next/cache';
+import { menuItems } from '@/lib/data';
 
 async function getOrders(): Promise<OrderWithItems[]> {
     noStore();
-    // Correctly initialize Firebase on the server-side for this server component.
     const { firestore } = initializeFirebase();
     const ordersQuery = query(collectionGroup(firestore, 'orders'), orderBy('orderDate', 'desc'));
     const querySnapshot = await getDocs(ordersQuery);
@@ -31,11 +31,19 @@ async function getOrders(): Promise<OrderWithItems[]> {
 
     for (const orderDoc of querySnapshot.docs) {
         const orderData = orderDoc.data() as Order;
-        const itemsCollectionRef = collectionGroup(firestore, 'order_items');
-        const itemsQuery = query(itemsCollectionRef, (ref) => ref.where('orderId', '==', orderDoc.id));
-        const itemsSnapshot = await getDocs(itemsQuery);
         
-        const items = itemsSnapshot.docs.map(doc => doc.data() as OrderItem);
+        // Construct the full path to the order_items subcollection
+        const itemsCollectionRef = collection(firestore, `customers/${orderData.customerId}/orders/${orderDoc.id}/order_items`);
+        const itemsSnapshot = await getDocs(itemsCollectionRef);
+        
+        const items = itemsSnapshot.docs.map(doc => {
+            const itemData = doc.data() as OrderItem;
+            const menuItemInfo = menuItems.find(mi => mi.id === itemData.menuItemId);
+            return {
+                ...itemData,
+                name: menuItemInfo?.name || itemData.menuItemId, // Use a fallback name
+            };
+        });
         
         ordersWithItems.push({
             ...orderData,
@@ -104,7 +112,7 @@ export async function AdminOrders() {
                                     <TableBody>
                                         {order.items.map(item => (
                                             <TableRow key={item.id}>
-                                                <TableCell>{item.menuItemId}</TableCell>
+                                                <TableCell>{(item as any).name || item.menuItemId}</TableCell>
                                                 <TableCell>{item.quantity}</TableCell>
                                                 <TableCell>{item.unitPrice.toLocaleString('fr-FR')} FCFA</TableCell>
                                                 <TableCell className="text-right">{(item.quantity * item.unitPrice).toLocaleString('fr-FR')} FCFA</TableCell>

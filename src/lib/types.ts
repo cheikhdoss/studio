@@ -42,6 +42,7 @@ export type OrderItem = {
     menuItemId: string;
     quantity: number;
     unitPrice: number;
+    name?: string; // Add name field
 };
 
 export type OrderWithItems = Order & {
